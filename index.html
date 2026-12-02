@@ -3,138 +3,206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f3d3a">
+<meta name="theme-color" content="#0d3b37">
 <title>กข.คจ. 2569 · ลำปาง</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f4f1ea; --card:#ffffff; --ink:#1d2a28; --muted:#66736f; --line:#e4ded2;
-    --brand:#0f3d3a; --brand-2:#1f6b63; --accent:#d98e2b;
-    --l1:#1f7a5c; --l2:#c9861a; --l3:#b5473a;
-    --radius:16px; --shadow:0 1px 2px rgba(20,30,28,.06),0 4px 14px rgba(20,30,28,.06);
+    --bg:#f3f0e8; --surface:#ffffff; --ink:#1b2826; --ink-2:#5f6c68; --ink-3:#8b9591; --line:#e6e0d4; --track:#efeae0;
+    --brand:#0d3b37; --brand-2:#17645b; --brand-soft:#e3efec; --accent:#d9902b;
+    --l1:#12875a; --l2:#d08a17; --l3:#c4473a; --l0:#b9b4a8;
+    --r:18px; --shadow:0 1px 2px rgba(16,32,30,.05),0 6px 20px rgba(16,32,30,.07);
   }
-  *{box-sizing:border-box}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
   body{font-family:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);
        -webkit-font-smoothing:antialiased;line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
-  .wrap{max-width:880px;margin:0 auto;padding:0 14px}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px}
+  .num{font-variant-numeric:tabular-nums}
 
-  /* Header */
-  header{background:var(--brand);color:#fff;padding:18px 0 54px;position:relative}
-  header .eyebrow{font-size:12.5px;letter-spacing:.04em;opacity:.75}
-  header h1{font-size:21px;line-height:1.3;margin:4px 0 2px;font-weight:700}
-  header .sub{font-size:13.5px;opacity:.85}
-  .live{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;opacity:.95;flex-wrap:wrap}
-  .dot{width:8px;height:8px;border-radius:50%;background:#5fe3a8;box-shadow:0 0 0 0 rgba(95,227,168,.7);animation:pulse 2s infinite}
-  .dot.off{background:#f0b35a;animation:none}
-  .dot.err{background:#ff8a7a;animation:none}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,227,168,.6)}70%{box-shadow:0 0 0 8px rgba(95,227,168,0)}100%{box-shadow:0 0 0 0 rgba(95,227,168,0)}}
-  .refresh{margin-left:auto;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:6px 12px;
-           font:inherit;font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer}
-  .refresh:active{transform:scale(.97)}
-  .refresh svg{width:14px;height:14px}
-  .spin svg{animation:spin .8s linear infinite}
+  /* ---------- header ---------- */
+  header{background:linear-gradient(160deg,#0d3b37 0%,#145248 60%,#1b6a5c 100%);color:#fff;position:relative;overflow:hidden}
+  header .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:70px;opacity:.9;pointer-events:none}
+  header .in{position:relative;padding-top:18px;padding-bottom:70px}
+  .eyebrow{font-size:12px;letter-spacing:.05em;opacity:.7}
+  h1{font-size:21px;line-height:1.3;margin:4px 0 0;font-weight:700}
+  .live{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#6ce6ad;animation:pulse 2s infinite;flex:none}
+  .dot.off{background:#f0b35a;animation:none}.dot.err{background:#ff8a7a;animation:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(108,230,173,.6)}70%{box-shadow:0 0 0 8px rgba(108,230,173,0)}100%{box-shadow:0 0 0 0 rgba(108,230,173,0)}}
+  .refresh{margin-left:auto;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;
+           font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer;color:#fff}
+  .refresh svg{width:14px;height:14px}.spin svg{animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  main{margin-top:-40px;position:relative}
-  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
-  .banner{background:#fff6e5;border:1px solid #f3d79e;color:#6b4a0e;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px;display:none}
-  .banner b{font-weight:600}
+  main{margin-top:-52px;position:relative;min-height:60vh}
+  .card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+  .banner{background:#fff6e5;border:1px solid #f1d59b;color:#6b4a0e;border-radius:14px;padding:10px 12px;font-size:13px;margin-bottom:12px;display:none}
+  .view{animation:fadeup .35s ease both}
+  @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .sec-title{font-size:15.5px;font-weight:600;margin:26px 2px 10px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+  .sec-title .hint{flex-basis:100%;order:3;font-weight:400;color:var(--ink-2);font-size:12px}
+  .sec-title small{font-weight:400;color:var(--ink-2);font-size:12.5px}
+  .sec-title .sp{flex:1}
 
-  /* KPIs */
-  .kpis{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:8px}
-  .kpi{padding:2px 4px}
-  .kpi .n{font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
-  .kpi .t{font-size:12px;color:var(--muted)}
-  .kpi.total .n{color:var(--brand)}
-  .kpi .sw{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
-  .stack{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:14px;background:#eee}
-  .stack span{display:block;height:100%;transition:width .5s ease}
-  .pct{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
+  /* ---------- picker ---------- */
+  .pick-head{display:flex;align-items:center;gap:10px}
+  .pick-head h2{font-size:18px;margin:0;font-weight:700}
+  .pick-head p{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
+  .step{font-size:11.5px;font-weight:600;color:var(--brand-2);background:var(--brand-soft);border-radius:999px;padding:3px 10px;display:inline-block;margin-bottom:6px}
+  .back{border:0;background:var(--brand-soft);color:var(--brand);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;cursor:pointer;flex:none}
+  .back svg{width:18px;height:18px}
+  .psearch{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:0 12px;margin-top:14px}
+  .psearch svg{width:17px;height:17px;color:var(--ink-3);flex:none}
+  .psearch input{border:0;outline:0;font:inherit;font-size:16px;padding:10px 0;width:100%;background:transparent;color:var(--ink)}
+  .resume{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;border:1px dashed var(--brand-2);background:#f7fbfa;border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;font-size:13.5px;color:var(--brand)}
+  .resume svg{width:16px;height:16px;flex:none}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .tile{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 12px 11px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;
+        transition:transform .12s ease,box-shadow .12s ease,border-color .12s}
+  .tile:hover{border-color:#cfd9d6;box-shadow:0 4px 14px rgba(16,32,30,.08)}
+  .tile:active{transform:scale(.98)}
+  .tile .tn{font-size:15.5px;font-weight:600;line-height:1.3}
+  .tile .tm{font-size:12px;color:var(--ink-2);display:flex;justify-content:space-between;align-items:baseline}
+  .tile .tm b{font-size:18px;color:var(--ink);font-weight:700}
+  .tile.all{grid-column:1 / -1;background:var(--brand);border-color:var(--brand);color:#fff;flex-direction:row;align-items:center;gap:12px}
+  .tile.all .tn{font-size:16px}.tile.all .tm{color:rgba(255,255,255,.75)}.tile.all .tm b{color:#fff}
+  .tile.all .ico{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+  .tile.all .ico svg{width:22px;height:22px}
+  .tile.all .grow{flex:1;display:flex;flex-direction:column;gap:6px}
+  .tile.all .mini{background:rgba(255,255,255,.18)}
+  .mini{display:flex;gap:2px;height:6px;border-radius:4px;overflow:hidden;background:var(--track)}
+  .mini span{height:100%}
+  .nores{grid-column:1 / -1;text-align:center;color:var(--ink-2);font-size:13.5px;padding:18px 0}
 
-  h2{font-size:15px;margin:22px 4px 10px;font-weight:600;display:flex;align-items:baseline;gap:8px}
-  h2 small{font-weight:400;color:var(--muted);font-size:12.5px}
+  /* ---------- dashboard ---------- */
+  .crumbbar{display:flex;align-items:center;gap:10px}
+  .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:2px;font-size:13px;color:var(--ink-2);flex:1;min-width:0}
+  .crumbs button{border:0;background:none;padding:2px 4px;border-radius:6px;cursor:pointer;color:var(--brand-2);font-size:13px}
+  .crumbs button:hover{background:var(--brand-soft)}
+  .crumbs .sep{color:var(--ink-3)}
+  .crumbs .cur{color:var(--ink);font-weight:600;padding:2px 4px}
+  .change{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer;display:flex;gap:6px;align-items:center;flex:none;color:var(--brand)}
+  .change svg{width:14px;height:14px}
+  .hero{margin-top:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .hero .an{font-size:24px;font-weight:700;line-height:1.2}
+  .hero .as{font-size:13px;color:var(--ink-2);margin-top:2px}
+  .hero .big{text-align:right}
+  .hero .big b{font-size:34px;line-height:1;font-weight:700;color:var(--brand)}
+  .hero .big small{display:block;font-size:12px;color:var(--ink-2)}
 
-  /* District bars */
-  .dist{display:grid;gap:2px}
-  .drow{display:grid;grid-template-columns:84px 1fr 34px;align-items:center;gap:10px;padding:7px 6px;border-radius:10px;cursor:pointer;
-        border:0;background:none;font:inherit;color:inherit;text-align:left;width:100%}
-  .drow:hover{background:#f6f3ec}
-  .drow.active{background:#e7f0ee;outline:1.5px solid var(--brand-2)}
-  .drow .nm{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .drow .bar{display:flex;height:14px;border-radius:5px;overflow:hidden;background:#f0ece4}
-  .drow .bar span{height:100%;transition:width .5s ease}
-  .drow .ct{font-size:13px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .donut-wrap{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center}
+  .donut{width:170px;height:170px;display:block}
+  .donut circle.seg{transition:opacity .2s;cursor:pointer}
+  .donut:hover circle.seg{opacity:.55}.donut circle.seg:hover{opacity:1}
+  .donut .c1{font-size:30px;font-weight:700;fill:var(--ink)}
+  .donut .c2{font-size:11.5px;fill:var(--ink-2)}
+  .legend{display:grid;gap:10px}
+  .lg{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px}
+  .lg .sw{width:12px;height:12px;border-radius:4px}
+  .lg .ln{font-size:14px;font-weight:500}
+  .lg .lv{font-size:14px;font-weight:600;text-align:right}
+  .lg .lp{grid-column:2 / -1;white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-2)}
+  .lg .lp .tr{flex:1;height:4px;border-radius:4px;background:var(--track);position:relative;overflow:visible}
+  .lg .lp .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+  .lg .lp .tr em{position:absolute;top:-3px;width:2px;height:10px;background:var(--ink);border-radius:1px}
+  .note{font-size:11.5px;color:var(--ink-3);margin-top:12px;display:flex;align-items:center;gap:6px}
+  .note .mk{display:inline-block;width:2px;height:10px;background:var(--ink);border-radius:1px}
 
-  /* Filters */
-  .filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin:0 -2px}
-  .search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px}
-  .search svg{width:17px;height:17px;color:var(--muted);flex:none}
-  .search input{border:0;outline:0;font:inherit;font-size:16px;padding:11px 0;width:100%;background:transparent;color:var(--ink)}
-  .chips{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .seg-toggle{display:inline-flex;background:var(--track);border-radius:10px;padding:3px}
+  .seg-toggle button{white-space:nowrap;border:0;background:none;padding:4px 10px;border-radius:8px;font-size:12px;cursor:pointer;color:var(--ink-2)}
+  .seg-toggle button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:600}
+  .keyrow{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-bottom:12px}
+  .keyrow span{display:inline-flex;align-items:center;gap:6px}
+  .keyrow i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .bars{display:grid;gap:4px}
+  .brow{display:grid;grid-template-columns:minmax(78px,108px) 1fr 30px 18px;align-items:center;gap:10px;padding:6px 4px;border-radius:10px}
+  .brow:hover{background:#faf8f3}
+  .brow .bn{border:0;background:none;padding:0;text-align:left;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brow .bt{height:18px;cursor:pointer}
+  .brow .bb{display:flex;gap:2px;height:100%;border-radius:4px;overflow:hidden;transition:width .55s cubic-bezier(.2,.7,.2,1)}
+  .brow .bb span{height:100%;min-width:0;transition:flex-grow .55s}
+  .brow .bc{font-size:13px;text-align:right;color:var(--ink-2)}
+  .brow .go{border:0;background:none;padding:0;cursor:pointer;color:var(--ink-3);display:grid;place-items:center}
+  .brow .go svg{width:16px;height:16px}
+
+  .waffle{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+  .wf{aspect-ratio:1;border-radius:10px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:0;padding:0}
+  .wf b{font-size:15px;line-height:1}.wf small{font-size:9.5px;opacity:.9}
+
+  /* list */
+  .filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+  .search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+  .search svg{width:17px;height:17px;color:var(--ink-3);flex:none}
+  .search input{border:0;outline:0;font:inherit;font-size:16px;padding:10px 0;width:100%;background:transparent;color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .chips::-webkit-scrollbar{display:none}
-  .chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;white-space:nowrap}
+  .chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
   .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
-  .chip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-  select.chip{appearance:none;-webkit-appearance:none;padding-right:26px;
-    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2366736f' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center}
-  select.chip.on{background-color:var(--brand);color:#fff}
-  .count{font-size:12.5px;color:var(--muted);margin:8px 4px 0}
-
-  /* List */
-  .list{display:grid;gap:8px;margin-top:6px}
-  .item{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;cursor:pointer;
-        border-left:4px solid transparent;transition:background .6s}
+  .chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .count{font-size:12.5px;color:var(--ink-2);margin:8px 2px 0}
+  .list{display:grid;gap:8px;margin-top:4px}
+  .item{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;cursor:pointer;border-left:4px solid transparent;transition:background .6s}
   .item .v{font-size:15.5px;font-weight:600}
-  .item .v .moo{font-weight:400;color:var(--muted);font-size:13px;margin-left:4px}
-  .item .loc{font-size:12.5px;color:var(--muted);grid-column:1}
-  .badge{grid-row:1 / span 2;grid-column:2;align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
-         width:46px;height:46px;border-radius:12px;color:#fff;font-weight:700;font-size:19px;line-height:1}
+  .item .v .moo{font-weight:400;color:var(--ink-2);font-size:13px;margin-left:4px}
+  .item .loc{font-size:12.5px;color:var(--ink-2)}
+  .badge{grid-row:1 / span 2;grid-column:2;align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;color:#fff;font-weight:700;font-size:19px;line-height:1}
   .badge small{font-size:9.5px;font-weight:500;opacity:.9;margin-bottom:2px}
-  .badge.none{background:#d9d4c8;color:#5d6461}
   .item.flash{background:#fff4d6}
   .item .new{font-size:10.5px;background:var(--accent);color:#fff;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
   .details{grid-column:1 / -1;display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
   .item.open .details{display:block}
   .details dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:13px}
-  .details dt{color:var(--muted)}
-  .details dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;word-break:break-word}
-
-  .empty{text-align:center;color:var(--muted);padding:30px 0;font-size:14px}
-  .more{display:block;margin:12px auto 0;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink)}
+  .details dt{color:var(--ink-2)}.details dd{margin:0;text-align:right;word-break:break-word}
+  .empty{text-align:center;color:var(--ink-2);padding:30px 0;font-size:14px}
+  .more{display:block;margin:12px auto 0;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer}
   .more[hidden]{display:none}
-  footer{font-size:12px;color:var(--muted);text-align:center;padding:28px 0 36px}
-  footer a{color:var(--brand-2)}
 
-  .skel{height:68px;border-radius:14px;background:linear-gradient(90deg,#ece7dc 0%,#f6f2ea 50%,#ece7dc 100%);background-size:200% 100%;animation:sh 1.2s infinite}
+  /* tooltip */
+  #tip{position:fixed;z-index:50;pointer-events:none;background:#14211f;color:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45;
+       box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;max-width:230px}
+  #tip.show{opacity:1;transform:none}
+  #tip b{font-weight:600}
+  #tip .tr{display:flex;align-items:center;gap:6px}
+  #tip .tr i{width:8px;height:8px;border-radius:2px;display:inline-block}
+  #tip .tr span{margin-left:auto;padding-left:12px}
+
+  footer{font-size:12px;color:var(--ink-2);text-align:center;padding:30px 0 36px;line-height:1.7}
+  footer a{color:var(--brand-2)}
+  .skel{height:120px;border-radius:14px;background:linear-gradient(90deg,#ece7dc 0%,#f6f2ea 50%,#ece7dc 100%);background-size:200% 100%;animation:sh 1.2s infinite}
   @keyframes sh{to{background-position:-200% 0}}
 
-  @media (max-width:420px){
-    .kpis{grid-template-columns:1fr 1fr 1fr;row-gap:12px}
-    .kpi.total{grid-column:1 / -1;display:flex;align-items:baseline;gap:8px}
-    .kpi.total .n{font-size:30px}
-    header h1{font-size:19px}
+  @media (max-width:440px){
+    .donut-wrap{grid-template-columns:1fr;justify-items:center}
+    .legend{width:100%}
+    h1{font-size:19px}
+    .hero .an{font-size:21px}
   }
   @media (min-width:700px){
+    .tiles{grid-template-columns:repeat(3,1fr)}
     .list{grid-template-columns:1fr 1fr}
-    .drow{grid-template-columns:120px 1fr 40px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .grid2 .sec-title{margin-top:0}
   }
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <div class="eyebrow">รายงานโครงการแก้ไขปัญหาความยากจน</div>
-    <h1 id="title">กองทุน กข.คจ. ปีงบประมาณ 2569</h1>
-    <div class="sub" id="subtitle">จังหวัดลำปาง · ระดับการประเมินศักยภาพของกองทุน</div>
+  <svg class="hills" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 48 C50 28 90 40 140 30 C190 20 230 44 280 34 C330 24 370 36 400 28 L400 70 L0 70Z" fill="rgba(255,255,255,.05)"/>
+    <path d="M0 58 C60 44 110 56 170 46 C230 36 280 56 340 48 C370 44 390 48 400 46 L400 70 L0 70Z" fill="rgba(255,255,255,.07)"/>
+  </svg>
+  <div class="wrap in">
+    <div class="eyebrow">โครงการแก้ไขปัญหาความยากจน (กข.คจ.)</div>
+    <h1>ระดับศักยภาพกองทุน ปีงบประมาณ 2569</h1>
     <div class="live">
       <span class="dot off" id="dot"></span>
       <span id="status">กำลังโหลดข้อมูล…</span>
       <button class="refresh" id="refreshBtn" aria-label="รีเฟรชข้อมูล">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
-        รีเฟรช
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>รีเฟรช
       </button>
     </div>
   </div>
@@ -142,28 +210,10 @@
 
 <main class="wrap">
   <div class="banner" id="banner"></div>
-
-  <section class="card">
-    <div class="kpis" id="kpis"></div>
-    <div class="stack" id="stack"></div>
-    <div class="pct" id="pct"></div>
-  </section>
-
-  <h2>รายอำเภอ <small>แตะเพื่อกรอง</small></h2>
-  <section class="card dist" id="dist"><div class="skel"></div></section>
-
-  <h2>รายชื่อหมู่บ้าน</h2>
-  <div class="filters">
-    <label class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="ค้นหาหมู่บ้าน ตำบล หรืออำเภอ" autocomplete="off">
-    </label>
-    <div class="chips" id="chips"></div>
-    <div class="count" id="count"></div>
-  </div>
-  <div class="list" id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
-  <button class="more" id="more" hidden>แสดงเพิ่ม</button>
+  <div id="app"><div class="card"><div class="skel"></div></div></div>
 </main>
+
+<div id="tip" role="tooltip"></div>
 
 <footer class="wrap">
   ข้อมูลดึงจาก Google Sheets โดยตรง · รีเฟรชอัตโนมัติทุก <span id="every"></span> วินาที<br>
@@ -174,26 +224,22 @@
 <script>
 /* ===================== ตั้งค่า (แก้ไขตรงนี้) ===================== */
 const CONFIG = {
-  // ID ของ Google Sheet (ส่วนที่อยู่ระหว่าง /d/ และ /edit ในลิงก์)
-  // ** ต้องเป็นไฟล์ "Google ชีต" ไม่ใช่ไฟล์ .xlsx — ดูวิธีแปลงใน README **
-  SHEET_ID: '1IWn_AznHElhG_BOOZ0Him4KkSvKfGzHf',
-  // gid ของแท็บ (ตัวเลขหลัง gid= ในลิงก์)
-  GID: '580727296',
-  // ลิงก์ CSV จาก "ไฟล์ > แชร์ > เผยแพร่ไปยังเว็บ" (ถ้าใส่ จะใช้ลิงก์นี้แทน SHEET_ID/GID)
+  // ลิงก์ CSV จาก "ไฟล์ > แชร์ > เผยแพร่ไปยังเว็บ"
   CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSjrA5VhmgQ70SkWFBlh_qlAaXjhhT55HFrwrDpNKXAP9tyatrlyT9smyvVEVGEBA/pub?gid=580727296&single=true&output=csv',
-  // รีเฟรชอัตโนมัติทุกกี่วินาที
+  // (สำรอง) ใช้เมื่อไม่ได้ใส่ CSV_URL — ID และ gid ของ Google ชีต
+  SHEET_ID: '', GID: '',
+  PROVINCE: 'ลำปาง',
   REFRESH_SECONDS: 60,
   // ชื่อและสีของแต่ละระดับ (แก้คำอธิบายได้ตามเกณฑ์ของหน่วยงาน)
   LEVELS: {
-    1: { label: 'ระดับ 1', color: 'var(--l1)' },
-    2: { label: 'ระดับ 2', color: 'var(--l2)' },
-    3: { label: 'ระดับ 3', color: 'var(--l3)' },
+    1: { label: 'ระดับ 1', color: '#12875a' },
+    2: { label: 'ระดับ 2', color: '#d08a17' },
+    3: { label: 'ระดับ 3', color: '#c4473a' },
   },
-  PAGE_SIZE: 40,
+  PAGE_SIZE: 30,
 };
 /* ================================================================ */
 
-// ข้อมูลตัวอย่าง (ใช้เมื่อยังเชื่อมชีตไม่ได้ หรือเปิดด้วย ?demo)
 const DEMO = `วังเหนือ|วังซ้าย|10|บ้าน สบม่า|2
 วังเหนือ|ทุ่งฮั้ว|3|บ้าน ผาดิน|3
 วังเหนือ|วังแก้ว|1|บ้าน แม่หีด|3
@@ -292,237 +338,362 @@ const DEMO = `วังเหนือ|วังซ้าย|10|บ้าน ส
 เมืองปาน|บ้านขอ|1|บ้าน ทุ่งส้าน|3
 เถิน|แม่ปะ|9|บ้าน ท่าอุดม|2`;
 
-/* ---------- state ---------- */
-const S = { rows: [], extraCols: [], prevKeys: null, changed: new Set(), filter: { q: '', level: 0, amphoe: '' }, shown: CONFIG.PAGE_SIZE, open: new Set(), timer: null, lastOk: null, demo: false };
+/* ---------- state & helpers ---------- */
+const S = { rows: [], extraCols: [], prevKeys: null, changed: new Set(), lastOk: null, demo: false,
+            route: { v: 'pick' }, mode: 'count', q: '', level: 0, pq: '', shown: CONFIG.PAGE_SIZE, open: new Set(), timer: null };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtNum = n => n.toLocaleString('th-TH');
+const fmt = n => Number(n).toLocaleString('th-TH');
+const pct = (a, b) => b ? (a / b * 100) : 0;
+const pf = v => (Math.round(v * 10) / 10).toLocaleString('th-TH') + '%';
+const LV = [1, 2, 3];
+const col = l => (CONFIG.LEVELS[l] || {}).color || 'var(--l0)';
+const lab = l => (CONFIG.LEVELS[l] || {}).label || 'ไม่ระบุระดับ';
+const thSort = (a, b) => a.localeCompare(b, 'th');
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
+const ICON = {
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
+  pin:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  map:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+};
 
 /* ---------- CSV ---------- */
 function parseCSV(text){
   const rows = []; let row = [], f = '', q = false;
   for (let i = 0; i < text.length; i++){
     const c = text[i];
-    if (q){
-      if (c === '"'){ if (text[i+1] === '"'){ f += '"'; i++; } else q = false; }
-      else f += c;
-    } else if (c === '"') q = true;
+    if (q){ if (c === '"'){ if (text[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
     else if (c === ','){ row.push(f); f = ''; }
-    else if (c === '\n' || c === '\r'){
-      if (c === '\r' && text[i+1] === '\n') i++;
-      row.push(f); rows.push(row); row = []; f = '';
-    } else f += c;
+    else if (c === '\n' || c === '\r'){ if (c === '\r' && text[i+1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
   }
   if (f !== '' || row.length){ row.push(f); rows.push(row); }
   return rows.map(r => r.map(x => x.trim()));
 }
 
-/* ---------- map sheet rows → records ---------- */
 function toRecords(grid){
-  // หาแถวหัวตาราง (แถวที่มีคำว่า "ชื่อหมู่บ้าน")
   let h = grid.findIndex(r => r.some(c => c.includes('ชื่อหมู่บ้าน')));
   const head = h >= 0 ? grid[h].slice() : [];
-  // รวมข้อความหัวตารางแถวถัดไป (เช่นแถว "ระดับ") ถ้าไม่ใช่แถวข้อมูล
   if (h >= 0 && grid[h+1] && !/^\d+$/.test(grid[h+1][0] || '')){
     grid[h+1].forEach((c, i) => { if (c) head[i] = head[i] ? `${head[i]} (${c})` : c; });
   }
   const find = (re, def) => { const i = head.findIndex(c => re.test(c || '')); return i >= 0 ? i : def; };
-  const col = {
-    no:     find(/ลำดับ/, 0),
-    prov:   find(/จังหวัด/, 1),
-    amphoe: find(/อำเภอ/, 2),
-    tambon: find(/ตำบล/, 3),
-    moo:    find(/หมู่ที่/, 4),
-    name:   find(/ชื่อหมู่บ้าน/, 5),
-    level:  find(/ระดับ|ศักยภาพ/, 6),
-  };
-  const used = new Set(Object.values(col));
-  const width = Math.max(...grid.map(r => r.length), 0);
+  const C = { no: find(/ลำดับ/, 0), prov: find(/จังหวัด/, 1), amphoe: find(/อำเภอ/, 2), tambon: find(/ตำบล/, 3),
+              moo: find(/หมู่ที่/, 4), name: find(/ชื่อหมู่บ้าน/, 5), level: find(/ระดับ|ศักยภาพ/, 6) };
+  const used = new Set(Object.values(C));
+  const width = Math.max(0, ...grid.map(r => r.length));
   const extraCols = [];
   for (let i = 0; i < width; i++) if (!used.has(i)) extraCols.push({ i, label: head[i] || `คอลัมน์ ${String.fromCharCode(65 + (i % 26))}` });
-
   const recs = [];
   for (const r of grid){
-    if (!/^\d+(\.0+)?$/.test(r[col.no] || '')) continue;   // เฉพาะแถวที่มีเลขลำดับ
-    if (!r[col.name] && !r[col.amphoe]) continue;
-    const lv = parseInt(String(r[col.level] || '').match(/\d/)?.[0] || '0', 10);
+    if (!/^\d+(\.0+)?$/.test(r[C.no] || '')) continue;
+    if (!r[C.name] && !r[C.amphoe]) continue;
+    const lv = parseInt(String(r[C.level] || '').match(/\d/)?.[0] || '0', 10);
     const extras = extraCols.map(c => ({ label: c.label, value: r[c.i] || '' })).filter(x => x.value !== '');
-    const rec = {
-      no: parseInt(r[col.no], 10),
-      prov: r[col.prov] || '', amphoe: r[col.amphoe] || '-', tambon: r[col.tambon] || '',
-      moo: (r[col.moo] || '').replace(/\.0+$/, ''), name: r[col.name] || '', level: lv, extras,
-    };
+    const rec = { no: parseInt(r[C.no], 10), prov: r[C.prov] || '', amphoe: r[C.amphoe] || '-', tambon: r[C.tambon] || '-',
+                  moo: (r[C.moo] || '').replace(/\.0+$/, ''), name: r[C.name] || '', level: CONFIG.LEVELS[lv] ? lv : 0, extras };
     rec.key = [rec.amphoe, rec.tambon, rec.moo, rec.name].join('|');
     rec.sig = rec.key + '|' + rec.level + '|' + extras.map(e => e.value).join('|');
     recs.push(rec);
   }
-  const title = (grid[0] || []).find(c => c && c.length > 20) || '';
-  return { recs, extraCols, title };
+  return { recs, extraCols };
 }
-
 function demoGrid(){
   return [['ลำดับที่','จังหวัด','อำเภอ','ตำบล','หมู่ที่','ชื่อหมู่บ้าน','ระดับ']]
-    .concat(DEMO.split('\n').map((l, i) => [String(i+1), 'ลำปาง', ...l.split('|')]));
+    .concat(DEMO.trim().split('\n').map((l, i) => [String(i+1), CONFIG.PROVINCE, ...l.split('|')]));
 }
 
-/* ---------- fetch ---------- */
+/* ---------- data loading ---------- */
 function sourceUrl(){
-  // เติมพารามิเตอร์เวลา เพื่อไม่ให้เบราว์เซอร์ใช้ข้อมูลเก่าที่แคชไว้
   if (CONFIG.CSV_URL) return CONFIG.CSV_URL + (CONFIG.CSV_URL.includes('?') ? '&' : '?') + '_t=' + Date.now();
   return `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&gid=${CONFIG.GID}`;
 }
-
-async function load(manual){
+async function load(){
   const btn = $('refreshBtn'); btn.classList.add('spin');
   try{
     let grid;
-    if (S.demo){ grid = demoGrid(); }
+    if (S.demo) grid = demoGrid();
     else {
       const res = await fetch(sourceUrl(), { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const text = await res.text();
-      if (/^\s*</.test(text)) throw new Error('ได้หน้าเว็บแทนข้อมูล (ชีตอาจยังไม่ได้แชร์ หรือยังเป็นไฟล์ .xlsx)');
+      if (/^\s*</.test(text)) throw new Error('ได้หน้าเว็บแทนข้อมูล CSV');
       grid = parseCSV(text);
     }
-    const { recs, extraCols, title } = toRecords(grid);
+    const { recs, extraCols } = toRecords(grid);
     if (!recs.length) throw new Error('ไม่พบแถวข้อมูลในชีต');
-    applyData(recs, extraCols, title);
-    S.lastOk = new Date();
+    if (S.prevKeys) S.changed = new Set(recs.filter(r => S.prevKeys.get(r.key) !== r.sig).map(r => r.key));
+    S.prevKeys = new Map(recs.map(r => [r.key, r.sig]));
+    S.rows = recs; S.extraCols = extraCols; S.lastOk = new Date();
     setStatus(S.demo ? 'off' : 'ok');
-    if (!S.demo) $('banner').style.display = 'none';
+    render(true);
+    if (S.changed.size) setTimeout(() => { S.changed.clear(); document.querySelectorAll('.item.flash').forEach(el => el.classList.remove('flash')); }, 6000);
   } catch (e){
     console.error(e);
     if (!S.rows.length){
       S.demo = true;
-      showBanner(`<b>ยังเชื่อมต่อ Google Sheet ไม่ได้</b> — กำลังแสดงข้อมูลตัวอย่าง 97 แถว<br><small>${esc(e.message)} · ตรวจว่ายังเปิด "เผยแพร่ไปยังเว็บ" ไว้ และลิงก์ CSV_URL ในไฟล์ถูกต้อง</small>`);
+      showBanner(`<b>ยังเชื่อมต่อ Google Sheet ไม่ได้</b> — กำลังแสดงข้อมูลตัวอย่าง<br><small>${esc(e.message)} · ตรวจว่ายังเปิด "เผยแพร่ไปยังเว็บ" ไว้ และลิงก์ CSV_URL ในไฟล์ถูกต้อง</small>`);
       return load();
     }
-    setStatus('err', e.message);
+    setStatus('err');
   } finally { btn.classList.remove('spin'); }
 }
-
-function applyData(recs, extraCols, title){
-  if (S.prevKeys){
-    S.changed = new Set(recs.filter(r => S.prevKeys.get(r.key) !== r.sig).map(r => r.key));
-  }
-  S.prevKeys = new Map(recs.map(r => [r.key, r.sig]));
-  S.rows = recs; S.extraCols = extraCols;
-  if (title) $('subtitle').textContent = title.replace(/^รายงาน/, '').trim();
-  renderAll();
-  if (S.changed.size) setTimeout(() => { S.changed.clear(); document.querySelectorAll('.item.flash').forEach(el => el.classList.remove('flash')); }, 6000);
-}
-
-function setStatus(kind, msg){
-  const dot = $('dot');
-  dot.className = 'dot' + (kind === 'ok' ? '' : kind === 'err' ? ' err' : ' off');
-  const t = S.lastOk ? S.lastOk.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-';
-  $('status').textContent =
-    kind === 'ok'  ? `ข้อมูลสด · อัปเดต ${t} น.` + (S.changed.size ? ` · เปลี่ยนแปลง ${S.changed.size} แถว` : '') :
-    kind === 'err' ? `โหลดล่าสุดไม่สำเร็จ · ข้อมูลเมื่อ ${t} น.` :
-                     `โหมดตัวอย่าง · ${t} น.`;
+function setStatus(kind){
+  $('dot').className = 'dot' + (kind === 'ok' ? '' : kind === 'err' ? ' err' : ' off');
+  const t = S.lastOk ? S.lastOk.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) : '-';
+  $('status').textContent = kind === 'ok' ? `ข้อมูลสด · อัปเดต ${t} น.` + (S.changed.size ? ` · เปลี่ยน ${S.changed.size} แถว` : '')
+                          : kind === 'err' ? `โหลดล่าสุดไม่สำเร็จ · ข้อมูลเมื่อ ${t} น.` : `โหมดตัวอย่าง · ${t} น.`;
 }
 function showBanner(html){ const b = $('banner'); b.innerHTML = html; b.style.display = 'block'; }
 
-/* ---------- render ---------- */
-const LV = [1, 2, 3];
-function renderAll(){ renderKPIs(); renderDistricts(); renderChips(); renderList(); }
+/* ---------- aggregation ---------- */
+function tally(rows){ const c = { n: rows.length, 0: 0, 1: 0, 2: 0, 3: 0 }; rows.forEach(r => c[r.level]++); return c; }
+function groupBy(rows, key){ const m = new Map(); rows.forEach(r => { if (!m.has(r[key])) m.set(r[key], []); m.get(r[key]).push(r); }); return m; }
+function rowsIn(a){ return S.rows.filter(r => (!a.amphoe || r.amphoe === a.amphoe) && (!a.tambon || r.tambon === a.tambon)); }
+function miniBar(c){ return `<div class="mini">${[...LV, 0].filter(l => c[l]).map(l => `<span style="flex:${c[l]};background:${col(l)}"></span>`).join('')}</div>`; }
 
-function renderKPIs(){
-  const n = S.rows.length;
-  const c = LV.map(l => S.rows.filter(r => r.level === l).length);
-  $('kpis').innerHTML =
-    `<div class="kpi total"><div class="n">${fmtNum(n)}</div><div class="t">หมู่บ้านทั้งหมด</div></div>` +
-    LV.map((l, i) => `<div class="kpi"><div class="n" style="color:${CONFIG.LEVELS[l].color}">${fmtNum(c[i])}</div><div class="t"><span class="sw" style="background:${CONFIG.LEVELS[l].color}"></span>${esc(CONFIG.LEVELS[l].label)}</div></div>`).join('');
-  $('stack').innerHTML = LV.map((l, i) => `<span style="width:${n ? c[i] / n * 100 : 0}%;background:${CONFIG.LEVELS[l].color}"></span>`).join('');
-  $('pct').innerHTML = LV.map((l, i) => `<span>${esc(CONFIG.LEVELS[l].label)} ${n ? (c[i] / n * 100).toFixed(1) : 0}%</span>`).join('');
+/* ---------- routing (#p/อำเภอ, #v/all, #v/อำเภอ, #v/อำเภอ/ตำบล) ---------- */
+function parseRoute(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const [v, a, t] = h.split('/');
+  if (v === 'v') return { v: 'dash', amphoe: a === 'all' ? '' : (a || ''), tambon: t || '' };
+  if (v === 'p' && a) return { v: 'pick', amphoe: a };
+  return { v: 'pick' };
+}
+function go(hash){ location.hash = hash; }
+const dashHash = (a = '', t = '') => '#v/' + (a ? encodeURIComponent(a) + (t ? '/' + encodeURIComponent(t) : '') : 'all');
+window.addEventListener('hashchange', () => { S.route = parseRoute(); S.q = ''; S.level = 0; S.pq = ''; S.shown = CONFIG.PAGE_SIZE; render(); window.scrollTo({ top: 0 }); });
+
+/* ---------- render ---------- */
+function render(isRefresh){
+  if (!S.rows.length) return;
+  hideTip();
+  const r = S.route;
+  if (r.v === 'dash'){
+    // ถ้าพื้นที่ไม่มีในข้อมูลแล้ว ให้กลับไปหน้าเลือก
+    if ((r.amphoe && !S.rows.some(x => x.amphoe === r.amphoe)) || (r.tambon && !S.rows.some(x => x.amphoe === r.amphoe && x.tambon === r.tambon))) { go(''); return; }
+    store.set('kkkj.last', location.hash);
+    renderDash(isRefresh);
+  } else renderPicker(isRefresh);
 }
 
-function renderDistricts(){
-  const by = {};
-  S.rows.forEach(r => { (by[r.amphoe] ||= { n: 0, 1: 0, 2: 0, 3: 0 }); by[r.amphoe].n++; if (r.level) by[r.amphoe][r.level]++; });
-  const arr = Object.entries(by).sort((a, b) => b[1].n - a[1].n);
-  const max = Math.max(...arr.map(a => a[1].n), 1);
-  $('dist').innerHTML = arr.map(([a, d]) => `
-    <button class="drow ${S.filter.amphoe === a ? 'active' : ''}" data-a="${esc(a)}">
-      <span class="nm">${esc(a)}</span>
-      <span class="bar" style="width:${d.n / max * 100}%">${LV.map(l => `<span style="width:${d[l] / d.n * 100}%;background:${CONFIG.LEVELS[l].color}"></span>`).join('')}</span>
-      <span class="ct">${d.n}</span>
-    </button>`).join('');
+function renderPicker(isRefresh){
+  const a = S.route.amphoe && S.rows.some(x => x.amphoe === S.route.amphoe) ? S.route.amphoe : '';
+  const app = $('app');
+  const pq = S.pq.trim();
+  let tiles = '';
+  if (!a){
+    const all = tally(S.rows);
+    const groups = [...groupBy(S.rows, 'amphoe')].sort((x, y) => thSort(x[0], y[0]));
+    tiles += `<button class="tile all" data-go="${dashHash()}"><span class="ico">${ICON.map}</span>
+      <span class="grow"><span class="tn">ทั้งจังหวัด${esc(CONFIG.PROVINCE)}</span><span class="tm"><span>${groups.length} อำเภอ</span><span><b class="num">${fmt(all.n)}</b> หมู่บ้าน</span></span>${miniBar(all)}</span></button>`;
+    const shown = groups.filter(([name, rs]) => !pq || name.includes(pq) || rs.some(r => r.tambon.includes(pq)));
+    tiles += shown.map(([name, rs]) => { const c = tally(rs); const nt = new Set(rs.map(r => r.tambon)).size;
+      return `<button class="tile" data-go="#p/${encodeURIComponent(name)}"><span class="tn">อ.${esc(name)}</span>
+        <span class="tm"><span>${nt} ตำบล</span><span><b class="num">${c.n}</b> หมู่บ้าน</span></span>${miniBar(c)}</button>`; }).join('');
+    if (!shown.length) tiles += `<div class="nores">ไม่พบอำเภอหรือตำบลที่ค้นหา</div>`;
+  } else {
+    const rs = S.rows.filter(r => r.amphoe === a);
+    const all = tally(rs);
+    const groups = [...groupBy(rs, 'tambon')].sort((x, y) => thSort(x[0], y[0]));
+    tiles += `<button class="tile all" data-go="${dashHash(a)}"><span class="ico">${ICON.pin}</span>
+      <span class="grow"><span class="tn">ทั้งอำเภอ${esc(a)}</span><span class="tm"><span>${groups.length} ตำบล</span><span><b class="num">${fmt(all.n)}</b> หมู่บ้าน</span></span>${miniBar(all)}</span></button>`;
+    const shown = groups.filter(([name]) => !pq || name.includes(pq));
+    tiles += shown.map(([name, rs2]) => { const c = tally(rs2);
+      return `<button class="tile" data-go="${dashHash(a, name)}"><span class="tn">ต.${esc(name)}</span>
+        <span class="tm"><span>&nbsp;</span><span><b class="num">${c.n}</b> หมู่บ้าน</span></span>${miniBar(c)}</button>`; }).join('');
+    if (!shown.length) tiles += `<div class="nores">ไม่พบตำบลที่ค้นหา</div>`;
+  }
+  const last = store.get('kkkj.last');
+  const lastLabel = last ? routeLabel(last) : '';
+  const head = !a
+    ? `<span class="step">ขั้นที่ 1 จาก 2</span><div class="pick-head"><div><h2>เลือกพื้นที่ที่ต้องการดู</h2><p>เลือกอำเภอ หรือดูภาพรวมทั้งจังหวัด</p></div></div>`
+    : `<span class="step">ขั้นที่ 2 จาก 2</span><div class="pick-head"><button class="back" data-go="" aria-label="ย้อนกลับ">${ICON.back}</button><div><h2>อำเภอ${esc(a)}</h2><p>เลือกตำบล หรือดูภาพรวมทั้งอำเภอ</p></div></div>`;
+  const keepFocus = document.activeElement && document.activeElement.id === 'pq';
+  app.innerHTML = `<section class="card ${isRefresh ? '' : 'view'}">${head}
+    <label class="psearch">${ICON.search}<input id="pq" type="search" placeholder="${a ? 'ค้นหาตำบล' : 'ค้นหาอำเภอหรือตำบล'}" value="${esc(S.pq)}" autocomplete="off"></label>
+    ${!a && lastLabel ? `<button class="resume" data-go="${esc(last)}">${ICON.clock}<span>ดูต่อจากครั้งก่อน: <b>${esc(lastLabel)}</b></span></button>` : ''}
+    <div class="tiles">${tiles}</div></section>`;
+  if (keepFocus){ const i = $('pq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+}
+function routeLabel(hash){
+  const h = decodeURIComponent(hash.slice(1)).split('/');
+  if (h[0] !== 'v') return '';
+  if (h[1] === 'all') return 'ทั้งจังหวัด' + CONFIG.PROVINCE;
+  return h[2] ? `ต.${h[2]} อ.${h[1]}` : `อ.${h[1]}`;
+}
+
+function renderDash(isRefresh){
+  const { amphoe: a, tambon: t } = S.route;
+  const rs = rowsIn({ amphoe: a, tambon: t });
+  const c = tally(rs), prov = tally(S.rows);
+  const isProv = !a, isTam = !!t;
+  const areaName = isProv ? `จังหวัด${CONFIG.PROVINCE}` : isTam ? `ตำบล${t}` : `อำเภอ${a}`;
+  const areaSub = isProv ? `${groupBy(rs, 'amphoe').size} อำเภอ · ${groupBy(rs, 'tambon').size} ตำบล` :
+                  isTam ? `อำเภอ${a} · จังหวัด${CONFIG.PROVINCE}` : `${groupBy(rs, 'tambon').size} ตำบล · จังหวัด${CONFIG.PROVINCE}`;
+  const crumbs = [`<button data-go="${dashHash()}">${esc(CONFIG.PROVINCE)}</button>`];
+  if (a) crumbs.push(isTam ? `<button data-go="${dashHash(a)}">อ.${esc(a)}</button>` : `<span class="cur">อ.${esc(a)}</span>`);
+  if (t) crumbs.push(`<span class="cur">ต.${esc(t)}</span>`);
+  if (isProv) crumbs[0] = `<span class="cur">ทั้งจังหวัด${esc(CONFIG.PROVINCE)}</span>`;
+
+  // ---- donut + legend
+  const donut = donutSVG(c);
+  const legend = [...LV, ...(c[0] ? [0] : [])].map(l => {
+    const p = pct(c[l], c.n), pp = pct(prov[l], prov.n);
+    return `<div class="lg"><span class="sw" style="background:${col(l)}"></span><span class="ln">${esc(lab(l))}</span>
+      <span class="lv num">${fmt(c[l])} <small style="font-weight:400;color:var(--ink-2)">(${pf(p)})</small></span>
+      ${isProv ? '' : `<span class="lp"><span class="tr"><i style="width:${p}%;background:${col(l)}"></i><em style="left:calc(${Math.min(pp, 99.4)}% - 1px)"></em></span><span class="num">จังหวัด ${pf(pp)}</span></span>`}</div>`;
+  }).join('');
+
+  // ---- breakdown
+  let breakdown;
+  if (!isTam){
+    const key = isProv ? 'amphoe' : 'tambon';
+    const groups = [...groupBy(rs, key)].map(([name, g]) => ({ name, c: tally(g) }));
+    const sortKey = S.mode === 'pct' ? (x => pct(x.c[1], x.c.n) * 1000 + pct(x.c[2], x.c.n)) : (x => x.c.n);
+    groups.sort((x, y) => sortKey(y) - sortKey(x) || thSort(x.name, y.name));
+    const max = Math.max(1, ...groups.map(g => g.c.n));
+    const unit = isProv ? 'อำเภอ' : 'ตำบล';
+    breakdown = `<div class="sec-title">แยกราย${unit}<span class="sp"></span><span class="hint">แตะแถบเพื่อดูตัวเลข · แตะชื่อเพื่อเจาะลึก</span>
+      <span class="seg-toggle" role="tablist"><button class="${S.mode === 'count' ? 'on' : ''}" data-mode="count">จำนวน</button><button class="${S.mode === 'pct' ? 'on' : ''}" data-mode="pct">สัดส่วน %</button></span></div>
+      <section class="card"><div class="keyrow">${LV.map(l => `<span><i style="background:${col(l)}"></i>${esc(lab(l))}</span>`).join('')}</div>
+      <div class="bars">${groups.map(g => {
+        const w = S.mode === 'pct' ? 100 : g.c.n / max * 100;
+        const href = isProv ? dashHash(g.name) : dashHash(a, g.name);
+        return `<div class="brow"><button class="bn" data-go="${href}">${isProv ? 'อ.' : 'ต.'}${esc(g.name)}</button>
+          <div class="bt" data-tip="${esc(JSON.stringify({ n: (isProv ? 'อ.' : 'ต.') + g.name, c: g.c }))}"><div class="bb" style="width:${w}%">${[...LV, 0].filter(l => g.c[l]).map(l => `<span style="flex-grow:${g.c[l]};background:${col(l)}"></span>`).join('')}</div></div>
+          <span class="bc num">${S.mode === 'pct' ? '' : g.c.n}</span><button class="go" data-go="${href}" aria-label="ดู${esc(g.name)}">${ICON.next}</button></div>`;
+      }).join('')}</div>
+      ${S.mode === 'pct' ? `<div class="note">เรียงตามสัดส่วน${esc(lab(1))} แล้วตาม${esc(lab(2))} จากมากไปน้อย</div>` : ''}</section>`;
+  } else {
+    const vs = rs.slice().sort((x, y) => (parseInt(x.moo) || 0) - (parseInt(y.moo) || 0));
+    breakdown = `<div class="sec-title">หมู่บ้านรายหมู่<span class="hint">1 ช่อง = 1 หมู่บ้าน · แตะเพื่อดูชื่อ</span></div>
+      <section class="card"><div class="keyrow">${LV.map(l => `<span><i style="background:${col(l)}"></i>${esc(lab(l))}</span>`).join('')}</div>
+      <div class="waffle">${vs.map(v => `<button class="wf" style="background:${col(v.level)}" data-tip="${esc(JSON.stringify({ v: v.name, m: v.moo, l: v.level }))}"><small>หมู่</small><b>${esc(v.moo || '–')}</b></button>`).join('')}</div></section>`;
+  }
+
+  $('app').innerHTML = `<div class="${isRefresh ? '' : 'view'}">
+    <section class="card">
+      <div class="crumbbar"><nav class="crumbs">${crumbs.join('<span class="sep">›</span>')}</nav>
+        <button class="change" data-go="${isProv ? '' : '#p/' + encodeURIComponent(a)}">${ICON.pin}เปลี่ยนพื้นที่</button></div>
+      <div class="hero"><div><div class="an">${esc(areaName)}</div><div class="as">${esc(areaSub)}</div></div>
+        <div class="big"><b class="num">${fmt(c.n)}</b><small>หมู่บ้าน</small></div></div>
+    </section>
+    <div class="grid2">
+      <div><div class="sec-title">สัดส่วนระดับศักยภาพกองทุน</div>
+        <section class="card"><div class="donut-wrap">${donut}<div class="legend">${legend}</div></div>
+        ${isProv ? '' : `<div class="note"><span class="mk"></span> ขีดดำ = สัดส่วนของทั้งจังหวัด ใช้เทียบ</div>`}</section></div>
+      <div>${breakdown}</div>
+    </div>
+    <div class="sec-title">รายชื่อหมู่บ้าน <small>${esc(areaName)}</small></div>
+    <div class="filters">
+      <label class="search">${ICON.search}<input id="q" type="search" placeholder="ค้นหาชื่อหมู่บ้าน${isTam ? '' : ' หรือตำบล'}" value="${esc(S.q)}" autocomplete="off"></label>
+      <div class="chips" id="chips"></div><div class="count" id="count"></div>
+    </div>
+    <div class="list" id="list"></div>
+    <button class="more" id="more" hidden>แสดงเพิ่ม</button>
+  </div>`;
+  renderChips(); renderList();
+}
+
+function donutSVG(c){
+  const R = 66, SW = 22, C = 2 * Math.PI * R, GAP = c.n && LV.filter(l => c[l]).length + (c[0] ? 1 : 0) > 1 ? 2.5 : 0;
+  let off = 0, segs = '';
+  [...LV, 0].forEach(l => {
+    if (!c[l]) return;
+    const len = c[l] / c.n * C;
+    segs += `<circle class="seg" cx="85" cy="85" r="${R}" fill="none" stroke="${col(l)}" stroke-width="${SW}"
+      stroke-dasharray="${Math.max(len - GAP, 0.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 85 85)"
+      data-tip="${esc(JSON.stringify({ l, k: c[l], n: c.n }))}"><animate attributeName="stroke-dasharray" from="0 ${C}" to="${Math.max(len - GAP, 0.5)} ${C}" dur=".6s" fill="freeze"/></circle>`;
+    off += len;
+  });
+  return `<svg class="donut" viewBox="0 0 170 170" role="img" aria-label="สัดส่วนระดับ">
+    <circle cx="85" cy="85" r="${R}" fill="none" stroke="var(--track)" stroke-width="${SW}"/>${segs}
+    <text x="85" y="86" text-anchor="middle" class="c1 num">${fmt(c.n)}</text>
+    <text x="85" y="106" text-anchor="middle" class="c2">หมู่บ้าน</text></svg>`;
 }
 
 function renderChips(){
-  const amphoes = [...new Set(S.rows.map(r => r.amphoe))].sort((a, b) => a.localeCompare(b, 'th'));
-  const f = S.filter;
-  $('chips').innerHTML =
-    `<button class="chip ${!f.level ? 'on' : ''}" data-l="0">ทุกระดับ</button>` +
-    LV.map(l => `<button class="chip ${f.level === l ? 'on' : ''}" data-l="${l}"><span class="sw" style="background:${CONFIG.LEVELS[l].color}"></span>${esc(CONFIG.LEVELS[l].label)}</button>`).join('') +
-    `<select class="chip ${f.amphoe ? 'on' : ''}" id="amp"><option value="">ทุกอำเภอ</option>${amphoes.map(a => `<option ${f.amphoe === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>`;
+  const rs = rowsIn(S.route), c = tally(rs);
+  $('chips').innerHTML = `<button class="chip ${!S.level ? 'on' : ''}" data-l="0">ทั้งหมด ${c.n}</button>` +
+    LV.map(l => `<button class="chip ${S.level === l ? 'on' : ''}" data-l="${l}"><i style="background:${col(l)}"></i>${esc(lab(l))} · ${c[l]}</button>`).join('');
 }
-
-function filtered(){
-  const { q, level, amphoe } = S.filter;
-  const qq = q.trim().replace(/^บ้าน\s*/, '');
-  return S.rows.filter(r =>
-    (!level || r.level === level) &&
-    (!amphoe || r.amphoe === amphoe) &&
-    (!qq || `${r.name} ${r.tambon} ${r.amphoe} ม.${r.moo}`.includes(qq)));
-}
-
 function renderList(){
-  const rows = filtered();
-  $('count').textContent = `แสดง ${fmtNum(Math.min(rows.length, S.shown))} จาก ${fmtNum(rows.length)} หมู่บ้าน`;
+  const q = S.q.trim().replace(/^บ้าน\s*/, '');
+  const rows = rowsIn(S.route).filter(r => (!S.level || r.level === S.level) && (!q || `${r.name} ${r.tambon} ม.${r.moo}`.includes(q)))
+    .sort((x, y) => thSort(x.tambon, y.tambon) || (parseInt(x.moo) || 0) - (parseInt(y.moo) || 0));
+  $('count').textContent = `แสดง ${fmt(Math.min(rows.length, S.shown))} จาก ${fmt(rows.length)} หมู่บ้าน`;
   if (!rows.length){ $('list').innerHTML = `<div class="empty">ไม่พบหมู่บ้านที่ตรงกับเงื่อนไข</div>`; $('more').hidden = true; return; }
   $('list').innerHTML = rows.slice(0, S.shown).map(r => {
-    const L = CONFIG.LEVELS[r.level];
-    const det = [
-      ['ลำดับในชีต', r.no], ['จังหวัด', r.prov], ['อำเภอ', r.amphoe], ['ตำบล', r.tambon], ['หมู่ที่', r.moo],
-      ...r.extras.map(e => [e.label, /^-?[\d,]+(\.\d+)?$/.test(e.value) ? Number(e.value.replace(/,/g, '')).toLocaleString('th-TH', { maximumFractionDigits: 2 }) : e.value]),
-    ].filter(x => x[1] !== '' && x[1] != null);
+    const det = [['จังหวัด', r.prov], ['อำเภอ', r.amphoe], ['ตำบล', r.tambon], ['หมู่ที่', r.moo], ['ลำดับในชีต', r.no],
+      ...r.extras.map(e => [e.label, /^-?[\d,]+(\.\d+)?$/.test(e.value) ? Number(e.value.replace(/,/g, '')).toLocaleString('th-TH', { maximumFractionDigits: 2 }) : e.value])]
+      .filter(x => x[1] !== '' && x[1] != null);
     const isNew = S.changed.has(r.key);
-    return `<div class="item ${S.open.has(r.key) ? 'open' : ''} ${isNew ? 'flash' : ''}" data-k="${esc(r.key)}" style="border-left-color:${L ? L.color : 'transparent'}">
+    return `<div class="item ${S.open.has(r.key) ? 'open' : ''} ${isNew ? 'flash' : ''}" data-k="${esc(r.key)}" style="border-left-color:${col(r.level)}">
       <div class="v">${esc(r.name)}<span class="moo">ม.${esc(r.moo)}</span>${isNew ? '<span class="new">อัปเดต</span>' : ''}</div>
       <div class="loc">ต.${esc(r.tambon)} · อ.${esc(r.amphoe)}</div>
-      ${L ? `<div class="badge" style="background:${L.color}"><small>ระดับ</small>${r.level}</div>` : `<div class="badge none"><small>ระดับ</small>–</div>`}
-      <div class="details"><dl>${det.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
-    </div>`;
+      <div class="badge" style="background:${col(r.level)}"><small>ระดับ</small>${r.level || '–'}</div>
+      <div class="details"><dl>${det.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="num">${esc(v)}</dd>`).join('')}</dl></div></div>`;
   }).join('');
   $('more').hidden = rows.length <= S.shown;
 }
 
-/* ---------- events ---------- */
-$('q').addEventListener('input', e => { S.filter.q = e.target.value; S.shown = CONFIG.PAGE_SIZE; renderList(); });
-$('chips').addEventListener('click', e => {
-  const b = e.target.closest('[data-l]'); if (!b) return;
-  S.filter.level = +b.dataset.l; S.shown = CONFIG.PAGE_SIZE; renderChips(); renderList();
+/* ---------- tooltip ---------- */
+function tipHTML(d){
+  if (d.v) return `<b>${esc(d.v)}</b> หมู่ ${esc(d.m)}<div class="tr"><i style="background:${col(d.l)}"></i>${esc(lab(d.l))}</div>`;
+  if (d.l !== undefined) return `<div class="tr"><i style="background:${col(d.l)}"></i><b>${esc(lab(d.l))}</b></div>${fmt(d.k)} จาก ${fmt(d.n)} หมู่บ้าน (${pf(pct(d.k, d.n))})`;
+  return `<b>${esc(d.n)}</b> · ${fmt(d.c.n)} หมู่บ้าน` + [...LV, 0].filter(l => d.c[l]).map(l =>
+    `<div class="tr"><i style="background:${col(l)}"></i>${esc(lab(l))}<span class="num">${d.c[l]} (${pf(pct(d.c[l], d.c.n))})</span></div>`).join('');
+}
+function showTip(el, x, y){
+  tipY = window.scrollY;
+  const tip = $('tip'); tip.innerHTML = tipHTML(JSON.parse(el.dataset.tip)); tip.classList.add('show');
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, x - w / 2)) + 'px';
+  tip.style.top = (y - h - 14 < 8 ? y + 18 : y - h - 14) + 'px';
+}
+let tipY = 0;
+function hideTip(){ $('tip').classList.remove('show'); }
+document.addEventListener('mousemove', e => {
+  const el = e.target.closest('[data-tip]'); el ? showTip(el, e.clientX, e.clientY) : hideTip();
 });
-$('chips').addEventListener('change', e => {
-  if (e.target.id !== 'amp') return;
-  S.filter.amphoe = e.target.value; S.shown = CONFIG.PAGE_SIZE; renderChips(); renderDistricts(); renderList();
-});
-$('dist').addEventListener('click', e => {
-  const b = e.target.closest('.drow'); if (!b) return;
-  S.filter.amphoe = S.filter.amphoe === b.dataset.a ? '' : b.dataset.a; S.shown = CONFIG.PAGE_SIZE;
-  renderChips(); renderDistricts(); renderList();
-  document.querySelector('.filters').scrollIntoView({ behavior: 'smooth' });
-});
-$('list').addEventListener('click', e => {
-  const it = e.target.closest('.item'); if (!it) return;
-  const k = it.dataset.k; S.open.has(k) ? S.open.delete(k) : S.open.add(k); it.classList.toggle('open');
-});
-$('more').addEventListener('click', () => { S.shown += CONFIG.PAGE_SIZE; renderList(); });
-$('refreshBtn').addEventListener('click', () => load(true));
+window.addEventListener('scroll', () => { if (Math.abs(window.scrollY - tipY) > 40) hideTip(); }, { passive: true });
 
-// รีเฟรชอัตโนมัติ (หยุดเมื่อไม่ได้เปิดหน้าอยู่ เพื่อประหยัดเน็ตมือถือ)
-function schedule(){ clearInterval(S.timer); S.timer = setInterval(() => { if (!document.hidden) load(); }, CONFIG.REFRESH_SECONDS * 1000); }
+/* ---------- events (delegated) ---------- */
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g){ go(g.dataset.go); return; }
+  const tipEl = e.target.closest('[data-tip]');
+  if (tipEl){ showTip(tipEl, e.clientX, e.clientY); return; }
+  hideTip();
+  const m = e.target.closest('[data-mode]');
+  if (m){ S.mode = m.dataset.mode; renderDash(true); return; }
+  const ch = e.target.closest('#chips [data-l]');
+  if (ch){ S.level = +ch.dataset.l; S.shown = CONFIG.PAGE_SIZE; renderChips(); renderList(); return; }
+  const it = e.target.closest('.item');
+  if (it){ const k = it.dataset.k; S.open.has(k) ? S.open.delete(k) : S.open.add(k); it.classList.toggle('open'); return; }
+  if (e.target.id === 'more'){ S.shown += CONFIG.PAGE_SIZE; renderList(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q'){ S.q = e.target.value; S.shown = CONFIG.PAGE_SIZE; renderList(); }
+  if (e.target.id === 'pq'){ S.pq = e.target.value; renderPicker(true); }
+});
+$('refreshBtn').addEventListener('click', () => load());
+setInterval(() => { if (!document.hidden) load(); }, CONFIG.REFRESH_SECONDS * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
+/* ---------- start ---------- */
 $('every').textContent = CONFIG.REFRESH_SECONDS;
-$('srcLink').href = CONFIG.CSV_URL
-  ? CONFIG.CSV_URL.replace(/([?&])output=csv&?/, '$1').replace(/[?&]$/, '')
-  : `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/edit#gid=${CONFIG.GID}`;
+$('srcLink').href = CONFIG.CSV_URL ? CONFIG.CSV_URL.replace(/([?&])output=csv&?/, '$1').replace(/[?&]$/, '')
+                                   : `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/edit#gid=${CONFIG.GID}`;
 S.demo = new URLSearchParams(location.search).has('demo');
 if (S.demo) showBanner('<b>โหมดตัวอย่าง</b> — แสดงข้อมูลตัวอย่าง ไม่ได้ดึงจากชีตจริง');
-load(); schedule();
+S.route = parseRoute();
+load();
 </script>
 </body>
 </html>
