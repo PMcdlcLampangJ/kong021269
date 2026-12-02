@@ -97,7 +97,7 @@
   .donut-wrap{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center}
   .donut{width:170px;height:170px;display:block}
   .donut circle.seg{transition:opacity .2s;cursor:pointer}
-  .donut:hover circle.seg{opacity:.55}.donut circle.seg:hover{opacity:1}
+  @media (hover:hover){ .donut:hover circle.seg{opacity:.55}.donut circle.seg:hover{opacity:1} }
   .donut .c1{font-size:30px;font-weight:700;fill:var(--ink)}
   .donut .c2{font-size:11.5px;fill:var(--ink-2)}
   .legend{display:grid;gap:10px}
@@ -161,6 +161,65 @@
   .more{display:block;margin:12px auto 0;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer}
   .more[hidden]{display:none}
 
+
+  /* ---------- dropdown fields ---------- */
+  .step svg{width:13px;height:13px;vertical-align:-2px;margin-right:2px}
+  .fields{display:grid;gap:12px;margin-top:16px}
+  .fld{display:block;min-width:0}
+  .fld .fl{display:block;font-size:12.5px;color:var(--ink-2);margin:0 0 5px 2px;font-weight:500}
+  .fs{position:relative;display:flex;align-items:center}
+  .fs .fi{position:absolute;left:10px;width:26px;height:26px;border-radius:9px;background:#e4ded2;color:var(--ink-2);display:grid;place-items:center;font-size:12.5px;font-weight:700;pointer-events:none;transition:background .2s}
+  .fs .fi.done{background:var(--brand);color:#fff}
+  .fs select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid transparent;
+             border-radius:14px;padding:12px 40px 12px 46px;cursor:pointer;text-overflow:ellipsis;transition:border-color .15s,background .15s,box-shadow .15s}
+  .fs select:hover{border-color:#d6cfc0}
+  .fs select:focus{outline:0;border-color:var(--brand-2);background:#fff;box-shadow:0 0 0 4px rgba(23,100,91,.12)}
+  .fld.set select{background:#fff;border-color:#cfe0dc;font-weight:600;color:var(--brand)}
+  .fld.dis select{cursor:not-allowed;color:var(--ink-3)}
+  .fld.dis .fl{opacity:.6}
+  .fs .chev{position:absolute;right:14px;width:16px;height:16px;color:var(--ink-3);pointer-events:none}
+  .compact .fields{margin-top:12px;gap:8px}
+  .compact .fld .fl{display:none}
+  .keyrow b{color:var(--ink);font-weight:600}
+  .compact .fs select{padding-top:10px;padding-bottom:10px}
+  .tc-head{display:flex;align-items:center;justify-content:space-between}
+  .tc-head .step{margin:0}
+  .linkbtn{border:0;background:none;color:var(--brand-2);font-size:12.5px;cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+  .compact .hero,.vhero{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+  .pick-sum{margin-top:16px;padding:14px;border-radius:14px;background:var(--brand-soft);display:grid;gap:8px}
+  .pick-sum .ps-name{font-size:16px;font-weight:700;color:var(--brand)}
+  .pick-sum .row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--brand-2)}
+  .pick-sum .row b{font-size:18px;color:var(--brand)}
+  .pick-sum .mini{background:rgba(255,255,255,.7);height:8px}
+  .keyrow.sm{margin:0;font-size:11.5px;gap:10px}
+  .lvpill{color:#fff;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600}
+  .cta{margin-top:14px;width:100%;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:16px;font-weight:600;padding:13px;
+       display:flex;justify-content:center;align-items:center;gap:6px;cursor:pointer;box-shadow:0 6px 16px rgba(13,59,55,.22);transition:transform .1s}
+  .cta:active{transform:scale(.98)}
+  .cta svg{width:18px;height:18px}
+  .cta.ghost{background:var(--surface);color:var(--brand);box-shadow:var(--shadow);margin-top:18px}
+  /* village */
+  .vhero{display:flex;gap:16px;align-items:center}
+  .vbadge{width:76px;height:76px;border-radius:20px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+  .vbadge small{font-size:11.5px;opacity:.9}.vbadge b{font-size:34px;line-height:1}
+  .vtext{min-width:0}
+  .vname{font-size:22px;font-weight:700;line-height:1.25}
+  .vname .new{font-size:10.5px;background:var(--accent);color:#fff;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:4px}
+  .vsub{font-size:13px;color:var(--ink-2);margin-top:2px}
+  .lvchip{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg)}
+  .lvchip i{width:8px;height:8px;border-radius:50%}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin:0;font-size:13.5px}
+  .kv dt{color:var(--ink-2)}.kv dd{margin:0;text-align:right}
+  .wf.cur{outline:3px solid var(--ink);outline-offset:2px}
+  .pn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .pn button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 10px;font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:4px;min-width:0}
+  .pn button:last-child{justify-content:flex-end;text-align:right}
+  .pn button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pn button svg{width:15px;height:15px;flex:none}
+  .pn button:disabled{opacity:.45;cursor:default}
+  .openv{margin-top:10px;border:0;background:var(--brand-soft);color:var(--brand);border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+  .openv svg{width:14px;height:14px}
+  @media (min-width:700px){ .compact .fields{grid-template-columns:repeat(3,1fr)} }
   /* tooltip */
   #tip{position:fixed;z-index:50;pointer-events:none;background:#14211f;color:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45;
        box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;max-width:230px}
@@ -185,7 +244,8 @@
     .tiles{grid-template-columns:repeat(3,1fr)}
     .list{grid-template-columns:1fr 1fr}
     .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .grid2 .sec-title{margin-top:0}
+    .grid2{margin-top:24px}
+    .grid2 .sec-title{margin-top:0;min-height:34px}
   }
 </style>
 </head>
@@ -340,7 +400,7 @@ const DEMO = `วังเหนือ|วังซ้าย|10|บ้าน ส
 
 /* ---------- state & helpers ---------- */
 const S = { rows: [], extraCols: [], prevKeys: null, changed: new Set(), lastOk: null, demo: false,
-            route: { v: 'pick' }, mode: 'count', q: '', level: 0, pq: '', shown: CONFIG.PAGE_SIZE, open: new Set(), timer: null };
+            route: { v: 'pick' }, mode: 'count', q: '', level: 0, sel: { a: '', t: '', v: '' }, shown: CONFIG.PAGE_SIZE, open: new Set(), timer: null };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Number(n).toLocaleString('th-TH');
@@ -456,17 +516,21 @@ function groupBy(rows, key){ const m = new Map(); rows.forEach(r => { if (!m.has
 function rowsIn(a){ return S.rows.filter(r => (!a.amphoe || r.amphoe === a.amphoe) && (!a.tambon || r.tambon === a.tambon)); }
 function miniBar(c){ return `<div class="mini">${[...LV, 0].filter(l => c[l]).map(l => `<span style="flex:${c[l]};background:${col(l)}"></span>`).join('')}</div>`; }
 
-/* ---------- routing (#p/อำเภอ, #v/all, #v/อำเภอ, #v/อำเภอ/ตำบล) ---------- */
+/* ---------- routing (#v/all, #v/อำเภอ, #v/อำเภอ/ตำบล, #v/อำเภอ/ตำบล/หมู่~ชื่อ) ---------- */
 function parseRoute(){
-  const h = decodeURIComponent(location.hash.slice(1));
-  const [v, a, t] = h.split('/');
-  if (v === 'v') return { v: 'dash', amphoe: a === 'all' ? '' : (a || ''), tambon: t || '' };
-  if (v === 'p' && a) return { v: 'pick', amphoe: a };
+  const seg = location.hash.slice(1).split('/').map(s => { try { return decodeURIComponent(s); } catch { return s; } });
+  if (seg[0] === 'v') return { v: 'dash', amphoe: seg[1] === 'all' ? '' : (seg[1] || ''), tambon: seg[2] || '', village: seg[3] || '' };
+  if (seg[0] === 'p') return { v: 'pick', amphoe: seg[1] || '' };
   return { v: 'pick' };
 }
-function go(hash){ location.hash = hash; }
-const dashHash = (a = '', t = '') => '#v/' + (a ? encodeURIComponent(a) + (t ? '/' + encodeURIComponent(t) : '') : 'all');
-window.addEventListener('hashchange', () => { S.route = parseRoute(); S.q = ''; S.level = 0; S.pq = ''; S.shown = CONFIG.PAGE_SIZE; render(); window.scrollTo({ top: 0 }); });
+function go(hash){ if (location.hash === hash || (!hash && !location.hash)) { S.route = parseRoute(); render(); } else location.hash = hash; }
+const vid = r => `${r.moo}~${r.name}`;
+function dashHash(a = '', t = '', v = ''){ return a ? '#v/' + [a, t, v].filter(Boolean).map(encodeURIComponent).join('/') : '#v/all'; }
+window.addEventListener('hashchange', () => {
+  S.route = parseRoute(); S.q = ''; S.level = 0; S.shown = CONFIG.PAGE_SIZE;
+  if (S.route.v === 'pick') S.sel = { a: S.route.amphoe || '', t: '', v: '' };
+  render(); window.scrollTo({ top: 0 });
+});
 
 /* ---------- render ---------- */
 function render(isRefresh){
@@ -474,57 +538,79 @@ function render(isRefresh){
   hideTip();
   const r = S.route;
   if (r.v === 'dash'){
-    // ถ้าพื้นที่ไม่มีในข้อมูลแล้ว ให้กลับไปหน้าเลือก
-    if ((r.amphoe && !S.rows.some(x => x.amphoe === r.amphoe)) || (r.tambon && !S.rows.some(x => x.amphoe === r.amphoe && x.tambon === r.tambon))) { go(''); return; }
+    // ถ้าพื้นที่ไม่มีในข้อมูลแล้ว ให้ถอยขึ้นไประดับที่มีอยู่
+    const hasA = !r.amphoe || S.rows.some(x => x.amphoe === r.amphoe);
+    const hasT = !r.tambon || S.rows.some(x => x.amphoe === r.amphoe && x.tambon === r.tambon);
+    const hasV = !r.village || S.rows.some(x => x.amphoe === r.amphoe && x.tambon === r.tambon && vid(x) === r.village);
+    if (!hasA) return go('');
+    if (!hasT) return go(dashHash(r.amphoe));
+    if (!hasV) return go(dashHash(r.amphoe, r.tambon));
     store.set('kkkj.last', location.hash);
-    renderDash(isRefresh);
-  } else renderPicker(isRefresh);
+    r.village ? renderVillage(isRefresh) : renderDash(isRefresh);
+  } else renderLanding(isRefresh);
 }
 
-function renderPicker(isRefresh){
-  const a = S.route.amphoe && S.rows.some(x => x.amphoe === S.route.amphoe) ? S.route.amphoe : '';
-  const app = $('app');
-  const pq = S.pq.trim();
-  let tiles = '';
-  if (!a){
-    const all = tally(S.rows);
-    const groups = [...groupBy(S.rows, 'amphoe')].sort((x, y) => thSort(x[0], y[0]));
-    tiles += `<button class="tile all" data-go="${dashHash()}"><span class="ico">${ICON.map}</span>
-      <span class="grow"><span class="tn">ทั้งจังหวัด${esc(CONFIG.PROVINCE)}</span><span class="tm"><span>${groups.length} อำเภอ</span><span><b class="num">${fmt(all.n)}</b> หมู่บ้าน</span></span>${miniBar(all)}</span></button>`;
-    const shown = groups.filter(([name, rs]) => !pq || name.includes(pq) || rs.some(r => r.tambon.includes(pq)));
-    tiles += shown.map(([name, rs]) => { const c = tally(rs); const nt = new Set(rs.map(r => r.tambon)).size;
-      return `<button class="tile" data-go="#p/${encodeURIComponent(name)}"><span class="tn">อ.${esc(name)}</span>
-        <span class="tm"><span>${nt} ตำบล</span><span><b class="num">${c.n}</b> หมู่บ้าน</span></span>${miniBar(c)}</button>`; }).join('');
-    if (!shown.length) tiles += `<div class="nores">ไม่พบอำเภอหรือตำบลที่ค้นหา</div>`;
-  } else {
-    const rs = S.rows.filter(r => r.amphoe === a);
-    const all = tally(rs);
-    const groups = [...groupBy(rs, 'tambon')].sort((x, y) => thSort(x[0], y[0]));
-    tiles += `<button class="tile all" data-go="${dashHash(a)}"><span class="ico">${ICON.pin}</span>
-      <span class="grow"><span class="tn">ทั้งอำเภอ${esc(a)}</span><span class="tm"><span>${groups.length} ตำบล</span><span><b class="num">${fmt(all.n)}</b> หมู่บ้าน</span></span>${miniBar(all)}</span></button>`;
-    const shown = groups.filter(([name]) => !pq || name.includes(pq));
-    tiles += shown.map(([name, rs2]) => { const c = tally(rs2);
-      return `<button class="tile" data-go="${dashHash(a, name)}"><span class="tn">ต.${esc(name)}</span>
-        <span class="tm"><span>&nbsp;</span><span><b class="num">${c.n}</b> หมู่บ้าน</span></span>${miniBar(c)}</button>`; }).join('');
-    if (!shown.length) tiles += `<div class="nores">ไม่พบตำบลที่ค้นหา</div>`;
-  }
+/* ---------- dropdowns ---------- */
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function field(key, label, step, opts, value, disabled, live){
+  const set = !!value;
+  return `<label class="fld ${disabled ? 'dis' : ''} ${set ? 'set' : ''}"><span class="fl">${label}</span>
+    <span class="fs"><span class="fi ${set ? 'done' : ''}">${set ? '✓' : step}</span>
+    <select data-sel="${key}" ${live ? 'data-live="1"' : ''} ${disabled ? 'disabled' : ''} aria-label="${label}">${opts}</select>${CHEV}</span></label>`;
+}
+function selectsHTML(sel, live){
+  const opt = (v, text, cur) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(text)}</option>`;
+  const ams = [...groupBy(S.rows, 'amphoe')].sort((x, y) => thSort(x[0], y[0]));
+  let oA = opt('', `ทั้งจังหวัด${CONFIG.PROVINCE} (${ams.length} อำเภอ)`, sel.a) + ams.map(([n, rs]) => opt(n, `อ.${n} — ${rs.length} หมู่บ้าน`, sel.a)).join('');
+  let oT, oV;
+  if (sel.a){
+    const tams = [...groupBy(S.rows.filter(r => r.amphoe === sel.a), 'tambon')].sort((x, y) => thSort(x[0], y[0]));
+    oT = opt('', `ทุกตำบล (${tams.length} ตำบล)`, sel.t) + tams.map(([n, rs]) => opt(n, `ต.${n} — ${rs.length} หมู่บ้าน`, sel.t)).join('');
+  } else oT = opt('', 'เลือกอำเภอก่อน', '');
+  if (sel.t){
+    const vs = S.rows.filter(r => r.amphoe === sel.a && r.tambon === sel.t).sort(byMoo);
+    oV = opt('', `ทุกหมู่บ้าน (${vs.length} หมู่บ้าน)`, sel.v) + vs.map(r => opt(vid(r), `ม.${r.moo} ${r.name} · ${lab(r.level)}`, sel.v)).join('');
+  } else oV = opt('', 'เลือกตำบลก่อน', '');
+  return `<div class="fields">${field('a', 'อำเภอ', 1, oA, sel.a, false, live)}${field('t', 'ตำบล', 2, oT, sel.t, !sel.a, live)}${field('v', 'หมู่บ้าน', 3, oV, sel.v, !sel.t, live)}</div>`;
+}
+const byMoo = (x, y) => (parseInt(x.moo) || 0) - (parseInt(y.moo) || 0) || thSort(x.name, y.name);
+function selName(sel){
+  if (sel.v){ const r = S.rows.find(x => x.amphoe === sel.a && x.tambon === sel.t && vid(x) === sel.v); return r ? `${r.name} ม.${r.moo}` : ''; }
+  return sel.t ? `ตำบล${sel.t} อ.${sel.a}` : sel.a ? `อำเภอ${sel.a}` : `ทั้งจังหวัด${CONFIG.PROVINCE}`;
+}
+
+function renderLanding(isRefresh){
+  const sel = S.sel;
+  if (sel.a && !S.rows.some(r => r.amphoe === sel.a)) Object.assign(sel, { a: '', t: '', v: '' });
+  const rs = sel.v ? S.rows.filter(r => r.amphoe === sel.a && r.tambon === sel.t && vid(r) === sel.v) : rowsIn({ amphoe: sel.a, tambon: sel.t });
+  const c = tally(rs);
   const last = store.get('kkkj.last');
   const lastLabel = last ? routeLabel(last) : '';
-  const head = !a
-    ? `<span class="step">ขั้นที่ 1 จาก 2</span><div class="pick-head"><div><h2>เลือกพื้นที่ที่ต้องการดู</h2><p>เลือกอำเภอ หรือดูภาพรวมทั้งจังหวัด</p></div></div>`
-    : `<span class="step">ขั้นที่ 2 จาก 2</span><div class="pick-head"><button class="back" data-go="" aria-label="ย้อนกลับ">${ICON.back}</button><div><h2>อำเภอ${esc(a)}</h2><p>เลือกตำบล หรือดูภาพรวมทั้งอำเภอ</p></div></div>`;
-  const keepFocus = document.activeElement && document.activeElement.id === 'pq';
-  app.innerHTML = `<section class="card ${isRefresh ? '' : 'view'}">${head}
-    <label class="psearch">${ICON.search}<input id="pq" type="search" placeholder="${a ? 'ค้นหาตำบล' : 'ค้นหาอำเภอหรือตำบล'}" value="${esc(S.pq)}" autocomplete="off"></label>
-    ${!a && lastLabel ? `<button class="resume" data-go="${esc(last)}">${ICON.clock}<span>ดูต่อจากครั้งก่อน: <b>${esc(lastLabel)}</b></span></button>` : ''}
-    <div class="tiles">${tiles}</div></section>`;
-  if (keepFocus){ const i = $('pq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+  const summary = sel.v && rs[0]
+    ? `<div class="row"><span>หมู่บ้านที่เลือก</span><span class="lvpill" style="background:${col(rs[0].level)}">${esc(lab(rs[0].level))}</span></div>`
+    : `<div class="row"><span>พื้นที่ที่เลือก มีทั้งหมด</span><span><b class="num">${fmt(c.n)}</b> หมู่บ้าน</span></div>${miniBar(c)}
+       <div class="keyrow sm">${LV.map(l => `<span><i style="background:${col(l)}"></i>${esc(lab(l))} · <b>${c[l]}</b></span>`).join('')}</div>`;
+  $('app').innerHTML = `<section class="card ${isRefresh ? '' : 'view'}">
+    <span class="step">${ICON.pin} เลือกพื้นที่</span>
+    <div class="pick-head"><div><h2>ต้องการดูข้อมูลพื้นที่ไหน?</h2><p>เลือกอำเภอ ตำบล และหมู่บ้าน หรือเว้นไว้เพื่อดูภาพรวม</p></div></div>
+    ${selectsHTML(sel, false)}
+    <div class="pick-sum"><div class="ps-name">${esc(selName(sel))}</div>${summary}</div>
+    <button class="cta" data-go="${dashHash(sel.a, sel.t, sel.v)}">ดูข้อมูล${ICON.next}</button>
+    ${lastLabel ? `<button class="resume" data-go="${esc(last)}">${ICON.clock}<span>ดูต่อจากครั้งก่อน: <b>${esc(lastLabel)}</b></span></button>` : ''}
+  </section>`;
 }
 function routeLabel(hash){
-  const h = decodeURIComponent(hash.slice(1)).split('/');
-  if (h[0] !== 'v') return '';
-  if (h[1] === 'all') return 'ทั้งจังหวัด' + CONFIG.PROVINCE;
-  return h[2] ? `ต.${h[2]} อ.${h[1]}` : `อ.${h[1]}`;
+  const seg = hash.slice(1).split('/').map(s => { try { return decodeURIComponent(s); } catch { return s; } });
+  if (seg[0] !== 'v') return '';
+  if (seg[1] === 'all') return 'ทั้งจังหวัด' + CONFIG.PROVINCE;
+  if (seg[3]){ const [m, ...n] = seg[3].split('~'); return `${n.join('~')} ม.${m} ต.${seg[2]}`; }
+  return seg[2] ? `ต.${seg[2]} อ.${seg[1]}` : `อ.${seg[1]}`;
+}
+function topCard(heroHTML){
+  const r = S.route;
+  return `<section class="card compact">
+    <div class="tc-head"><span class="step">${ICON.pin} พื้นที่</span><button class="linkbtn" data-go="">เริ่มเลือกใหม่</button></div>
+    ${selectsHTML({ a: r.amphoe, t: r.tambon, v: r.village }, true)}${heroHTML}</section>`;
 }
 
 function renderDash(isRefresh){
@@ -535,10 +621,6 @@ function renderDash(isRefresh){
   const areaName = isProv ? `จังหวัด${CONFIG.PROVINCE}` : isTam ? `ตำบล${t}` : `อำเภอ${a}`;
   const areaSub = isProv ? `${groupBy(rs, 'amphoe').size} อำเภอ · ${groupBy(rs, 'tambon').size} ตำบล` :
                   isTam ? `อำเภอ${a} · จังหวัด${CONFIG.PROVINCE}` : `${groupBy(rs, 'tambon').size} ตำบล · จังหวัด${CONFIG.PROVINCE}`;
-  const crumbs = [`<button data-go="${dashHash()}">${esc(CONFIG.PROVINCE)}</button>`];
-  if (a) crumbs.push(isTam ? `<button data-go="${dashHash(a)}">อ.${esc(a)}</button>` : `<span class="cur">อ.${esc(a)}</span>`);
-  if (t) crumbs.push(`<span class="cur">ต.${esc(t)}</span>`);
-  if (isProv) crumbs[0] = `<span class="cur">ทั้งจังหวัด${esc(CONFIG.PROVINCE)}</span>`;
 
   // ---- donut + legend
   const donut = donutSVG(c);
@@ -570,19 +652,13 @@ function renderDash(isRefresh){
       }).join('')}</div>
       ${S.mode === 'pct' ? `<div class="note">เรียงตามสัดส่วน${esc(lab(1))} แล้วตาม${esc(lab(2))} จากมากไปน้อย</div>` : ''}</section>`;
   } else {
-    const vs = rs.slice().sort((x, y) => (parseInt(x.moo) || 0) - (parseInt(y.moo) || 0));
-    breakdown = `<div class="sec-title">หมู่บ้านรายหมู่<span class="hint">1 ช่อง = 1 หมู่บ้าน · แตะเพื่อดูชื่อ</span></div>
-      <section class="card"><div class="keyrow">${LV.map(l => `<span><i style="background:${col(l)}"></i>${esc(lab(l))}</span>`).join('')}</div>
-      <div class="waffle">${vs.map(v => `<button class="wf" style="background:${col(v.level)}" data-tip="${esc(JSON.stringify({ v: v.name, m: v.moo, l: v.level }))}"><small>หมู่</small><b>${esc(v.moo || '–')}</b></button>`).join('')}</div></section>`;
+    breakdown = `<div class="sec-title">หมู่บ้านรายหมู่<span class="hint">1 ช่อง = 1 หมู่บ้าน · แตะเพื่อดูรายละเอียด</span></div>
+      <section class="card"><div class="keyrow">${LV.map(l => `<span><i style="background:${col(l)}"></i>${esc(lab(l))}</span>`).join('')}</div>${waffleHTML(rs, '')}</section>`;
   }
 
   $('app').innerHTML = `<div class="${isRefresh ? '' : 'view'}">
-    <section class="card">
-      <div class="crumbbar"><nav class="crumbs">${crumbs.join('<span class="sep">›</span>')}</nav>
-        <button class="change" data-go="${isProv ? '' : '#p/' + encodeURIComponent(a)}">${ICON.pin}เปลี่ยนพื้นที่</button></div>
-      <div class="hero"><div><div class="an">${esc(areaName)}</div><div class="as">${esc(areaSub)}</div></div>
-        <div class="big"><b class="num">${fmt(c.n)}</b><small>หมู่บ้าน</small></div></div>
-    </section>
+    ${topCard(`<div class="hero"><div><div class="an">${esc(areaName)}</div><div class="as">${esc(areaSub)}</div></div>
+        <div class="big"><b class="num">${fmt(c.n)}</b><small>หมู่บ้าน</small></div></div>`)}
     <div class="grid2">
       <div><div class="sec-title">สัดส่วนระดับศักยภาพกองทุน</div>
         <section class="card"><div class="donut-wrap">${donut}<div class="legend">${legend}</div></div>
@@ -599,6 +675,47 @@ function renderDash(isRefresh){
   </div>`;
   renderChips(); renderList();
 }
+
+function waffleHTML(rows, curId){
+  return `<div class="waffle">${rows.slice().sort(byMoo).map(v => `<button class="wf ${vid(v) === curId ? 'cur' : ''}" style="background:${col(v.level)}"
+    data-go="${dashHash(v.amphoe, v.tambon, vid(v))}" data-tip="${esc(JSON.stringify({ v: v.name, m: v.moo, l: v.level }))}"><small>หมู่</small><b>${esc(v.moo || '–')}</b></button>`).join('')}</div>`;
+}
+
+function renderVillage(isRefresh){
+  const { amphoe: a, tambon: t, village: v } = S.route;
+  const peers = rowsIn({ amphoe: a, tambon: t }).sort(byMoo);
+  const i = peers.findIndex(r => vid(r) === v), r = peers[i];
+  const tc = tally(peers), prov = tally(S.rows);
+  const prev = peers[i - 1], next = peers[i + 1];
+  const det = [['ลำดับในชีต', r.no], ...r.extras.map(e => [e.label, fmtVal(e.value)])];
+  const same = tc[r.level] - 1;
+  const isNew = S.changed.has(r.key);
+  $('app').innerHTML = `<div class="${isRefresh ? '' : 'view'}">
+    ${topCard(`<div class="vhero">
+      <div class="vbadge" style="background:${col(r.level)}"><small>ระดับ</small><b>${r.level || '–'}</b></div>
+      <div class="vtext"><div class="vname">${esc(r.name)}${isNew ? '<span class="new">อัปเดต</span>' : ''}</div>
+        <div class="vsub">หมู่ที่ ${esc(r.moo)} · ต.${esc(t)} · อ.${esc(a)}</div>
+        <span class="lvchip"><i style="background:${col(r.level)}"></i>${esc(lab(r.level))}</span></div></div>`)}
+    <div class="grid2">
+      <div><div class="sec-title">ข้อมูลกองทุน</div>
+        <section class="card"><dl class="kv">
+          <dt>ระดับการประเมินศักยภาพ</dt><dd><b style="color:${col(r.level)}">${esc(lab(r.level))}</b></dd>
+          ${det.map(([k, val]) => `<dt>${esc(k)}</dt><dd class="num">${esc(val)}</dd>`).join('')}
+          <dt>ในตำบลเดียวกัน</dt><dd>${same > 0 ? `มีอีก ${same} หมู่บ้านอยู่${esc(lab(r.level))}` : `เป็นหมู่บ้านเดียวที่อยู่${esc(lab(r.level))}`}</dd>
+          <dt>ทั้งจังหวัด</dt><dd>${esc(lab(r.level))} มี ${fmt(prov[r.level])} หมู่บ้าน (${pf(pct(prov[r.level], prov.n))})</dd>
+        </dl></section></div>
+      <div><div class="sec-title">เทียบกับหมู่บ้านในตำบล${esc(t)}<span class="hint">ช่องที่มีกรอบ = หมู่บ้านนี้ · แตะช่องอื่นเพื่อสลับหมู่บ้าน</span></div>
+        <section class="card"><div class="keyrow">${LV.map(l => `<span><i style="background:${col(l)}"></i>${esc(lab(l))} · <b>${tc[l]}</b></span>`).join('')}</div>
+        ${waffleHTML(peers, v)}
+        <div class="pn">
+          <button ${prev ? `data-go="${dashHash(a, t, vid(prev))}"` : 'disabled'}>${ICON.back}<span>${prev ? `ม.${esc(prev.moo)} ${esc(prev.name)}` : 'หมู่แรก'}</span></button>
+          <button ${next ? `data-go="${dashHash(a, t, vid(next))}"` : 'disabled'}><span>${next ? `ม.${esc(next.moo)} ${esc(next.name)}` : 'หมู่สุดท้าย'}</span>${ICON.next}</button>
+        </div></section></div>
+    </div>
+    <button class="cta ghost" data-go="${dashHash(a, t)}">ดูภาพรวมตำบล${esc(t)}</button>
+  </div>`;
+}
+const fmtVal = v => /^-?[\d,]+(\.\d+)?$/.test(v) ? Number(v.replace(/,/g, '')).toLocaleString('th-TH', { maximumFractionDigits: 2 }) : v;
 
 function donutSVG(c){
   const R = 66, SW = 22, C = 2 * Math.PI * R, GAP = c.n && LV.filter(l => c[l]).length + (c[0] ? 1 : 0) > 1 ? 2.5 : 0;
@@ -637,7 +754,8 @@ function renderList(){
       <div class="v">${esc(r.name)}<span class="moo">ม.${esc(r.moo)}</span>${isNew ? '<span class="new">อัปเดต</span>' : ''}</div>
       <div class="loc">ต.${esc(r.tambon)} · อ.${esc(r.amphoe)}</div>
       <div class="badge" style="background:${col(r.level)}"><small>ระดับ</small>${r.level || '–'}</div>
-      <div class="details"><dl>${det.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="num">${esc(v)}</dd>`).join('')}</dl></div></div>`;
+      <div class="details"><dl>${det.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="num">${esc(v)}</dd>`).join('')}</dl>
+        <button class="openv" data-go="${dashHash(r.amphoe, r.tambon, vid(r))}">เปิดหน้าหมู่บ้านนี้${ICON.next}</button></div></div>`;
   }).join('');
   $('more').hidden = rows.length <= S.shown;
 }
@@ -680,7 +798,15 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'q'){ S.q = e.target.value; S.shown = CONFIG.PAGE_SIZE; renderList(); }
-  if (e.target.id === 'pq'){ S.pq = e.target.value; renderPicker(true); }
+});
+document.addEventListener('change', e => {
+  const k = e.target.dataset.sel; if (!k) return;
+  const live = e.target.dataset.live === '1';
+  const sel = live ? { a: S.route.amphoe || '', t: S.route.tambon || '', v: S.route.village || '' } : S.sel;
+  if (k === 'a'){ sel.a = e.target.value; sel.t = ''; sel.v = ''; }
+  if (k === 't'){ sel.t = e.target.value; sel.v = ''; }
+  if (k === 'v'){ sel.v = e.target.value; }
+  if (live) go(dashHash(sel.a, sel.t, sel.v)); else { S.sel = sel; renderLanding(true); }
 });
 $('refreshBtn').addEventListener('click', () => load());
 setInterval(() => { if (!document.hidden) load(); }, CONFIG.REFRESH_SECONDS * 1000);
@@ -693,6 +819,7 @@ $('srcLink').href = CONFIG.CSV_URL ? CONFIG.CSV_URL.replace(/([?&])output=csv&?/
 S.demo = new URLSearchParams(location.search).has('demo');
 if (S.demo) showBanner('<b>โหมดตัวอย่าง</b> — แสดงข้อมูลตัวอย่าง ไม่ได้ดึงจากชีตจริง');
 S.route = parseRoute();
+S.sel = { a: S.route.amphoe || '', t: '', v: '' };
 load();
 </script>
 </body>
